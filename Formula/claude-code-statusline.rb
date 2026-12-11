@@ -9,19 +9,19 @@ class ClaudeCodeStatusline < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.1/claude-statusline-darwin-arm64"
-      sha256 "afa3c32427ab84064e2c95f3b086cf683f6f8f3a00f5a738f8a39fa95b327df1"
+      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.2/claude-statusline-darwin-arm64"
+      sha256 "a825ba059f48df936855bb6a680e4a1f131dfcc75d8e2c84383b6aa68d998aef"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.1/claude-statusline-linux-amd64"
-      sha256 "3d8b43a8cddcbffc8025959b92e63fb3273b5757f8d625a0250d42118748e71f"
+      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.2/claude-statusline-linux-amd64"
+      sha256 "e043f137516a3d71f9301467b0eb3cf4fad741d8b5e83309762df9af5f27d8dd"
     end
     on_arm do
-      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.1/claude-statusline-linux-arm64"
-      sha256 "78858fce5f170b977faa1f676612d4b83c4a04beca79494810f04530c505bac1"
+      url "https://github.com/strayer/claude-code-statusline/releases/download/v2.0.2/claude-statusline-linux-arm64"
+      sha256 "1aa123536416dac4e11713c5179743374a067b37aa29fba56d91457e267ccb8b"
     end
   end
 
