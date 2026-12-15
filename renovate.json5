@@ -6,7 +6,7 @@
     "helpers:pinGitHubActionDigests"
   ],
   "labels": ["dependencies"],
-  // sketchybar is pinned to a patched fork commit until the fix lands upstream.
+  // sketchybar is pinned to an upstream commit with two patches to verify manually.
   // claude-code-statusline installs per-platform release binaries, which the
   // homebrew manager can't bump (it only rewrites source tarball urls).
   "ignorePaths": ["Formula/sketchybar.rb", "Formula/claude-code-statusline.rb"],

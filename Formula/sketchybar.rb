@@ -1,20 +1,29 @@
-# Patched build of SketchyBar for testing the fix for FelixKratz/SketchyBar#852
-# (bar unclickable under the macOS 27 MenuBarAgent window while the menu bar is
-# auto-hidden; the bar now follows the menu bar reveal state). Pinned to a
-# commit on the fork branch fix/macos27-topmost-menubar-agent; not bumped by Renovate.
-# Remove once the fix is released upstream.
 class Sketchybar < Formula
   env :std
   desc "Custom macOS statusbar with shell plugin, interaction and graph support"
   homepage "https://github.com/FelixKratz/SketchyBar"
-  url "https://github.com/strayer/SketchyBar/archive/dd43bf67dde4f5f9b31509d3ab85a37158d26777.tar.gz"
-  version "2.24.1-fix852.3"
-  sha256 "cf79da630381844942e2b6ab14a60ae8f6a989aa8825419939a80db3853e3498"
+  # Upstream parent of the original macOS 27 fix, four commits after v2.24.1.
+  url "https://github.com/FelixKratz/SketchyBar/archive/a18fc9488d14cba1f15f2c95e61822dc01b2d032.tar.gz"
+  version "2.24.1"
+  sha256 "8d37253e8de866649807a5ffe8df4575bccc129ad8fba2bca270b97338310456"
   license "GPL-3.0-only"
-  head "https://github.com/strayer/SketchyBar.git", branch: "fix/macos27-topmost-menubar-agent"
+  revision 2
+  version_scheme 1 # Migrate from 2.24.1-fix852.3_1.
 
   livecheck do
-    skip "pinned to a patched commit"
+    skip "verify both patches before updating the pinned upstream commit"
+  end
+
+  # Let clicks reach the bar while the macOS 27 menu bar is hidden (FelixKratz/SketchyBar#852).
+  patch do
+    url "https://github.com/strayer/SketchyBar/commit/dd43bf67dde4f5f9b31509d3ab85a37158d26777.patch?full_index=1"
+    sha256 "496ce977222e4bda31d05684c17acbd672112260a0c9eceec59e8125ef74f2ba"
+  end
+
+  # Restore global mouse exits through popup rows (FelixKratz/SketchyBar#907).
+  patch do
+    url "https://github.com/januz/SketchyBar/commit/f3a32c1d10887d206fc8602646c521205444f2b3.patch?full_index=1"
+    sha256 "4cc8641379e2cf5f266f9c1cef6e03660b95f5bfef0115c5d6814c7604f44ad6"
   end
 
   def install
@@ -39,8 +48,8 @@ class Sketchybar < Formula
 
   def caveats
     <<~EOS
-      This is a patched test build for https://github.com/FelixKratz/SketchyBar/issues/852.
-      It works with every topmost setting; topmost=off keeps the revealed menu bar usable.
+      This build fixes menu bar clicks on macOS 27 (#852) and hover popup exits (#864).
+      Setting topmost=off keeps the revealed menu bar usable.
 
       To return to the upstream release:
         brew services stop sketchybar
